@@ -1,5 +1,5 @@
 import cv2
-
+import numpy as np
 foreground = cv2.imread("giraffe.jpeg")
 background = cv2.imread("safari.jpeg")
 
@@ -20,5 +20,9 @@ height = foreground.shape[0]
 # image[y:, x:] slices [rows, columns] = [height, width]
 for x in range(width):
     for y in range(height):
-        pixel = foreground[y, x] # so that is why y which is the height is first.
-        print(pixel)
+        pixel = foreground[y, x] # so that is why y which is the height is first. Now the coordinates represent the pixels
+        if np.any(pixel == [1, 255, 0]): # Now this line is very strict and u know some of the colors un the border of the animals may not be exactly the pixel colour, so we 'import numpy as np' and then add the 'np.any()' method.
+            foreground[y, x] = background[y, x]
+
+cv2.imwrite("new_giraffe_bg.jpeg", foreground)
+
