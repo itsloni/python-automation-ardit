@@ -18,4 +18,4 @@ while success:
     output.write(frame) # Writing the frame inside the output and its typically the equivalent of teh "imwrite" which is for frames/images
     success, frame = video.read()
 
-output.release() # THisi  to then release the entire footage as a single video. you know it adds frames rogether for the video and all.
+output.release() # This is  to then release the entire footage as a single video. you know it adds frames together for the video and all.
