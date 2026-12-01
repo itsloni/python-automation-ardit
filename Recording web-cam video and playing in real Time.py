@@ -16,4 +16,5 @@ while success:
     output.write(frame)
     success, frame = video.read()
 
+
 output.release()
