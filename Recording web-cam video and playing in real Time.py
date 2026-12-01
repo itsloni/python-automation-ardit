@@ -11,6 +11,8 @@ while success:
     faces = haar_cascade.detectMultiScale(frame, 1.1, 4)
     for (x,y,w,h) in faces:
         cv2.rectangle(frame, (x, y), (x+w, y+h), (255, 255, 255), 4)
+    cv2.imshow("Recording", frame) # This is the line you use to add the live  videos. it shows in realtime each frame after drawing the rectangle.
+    key = cv2.waitKey(1) # THod line is important cause it is what tells yputr system wait a millisecond so you system doesnt glitch as it give s teh video in real time.
     output.write(frame)
     success, frame = video.read()
 
