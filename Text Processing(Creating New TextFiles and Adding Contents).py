@@ -19,5 +19,33 @@ with open("file3.csv", "w") as file:
 
 
 # Removing the last characters from multiple files
+# from pathlib import Path
+#
+# root_dir = Path("fylez")
+# file_path = root_dir.glob("**/*")
+#
+# for file in file_path:
+#
+#     with open(file, "r") as text:
+#         contents = text.read()
+#         new_content = contents[:-1]
+#
+#     with open(file, "w") as file_0:
+#         file_0.write(new_content)
+#
+# Replacing words from multiple files
+from pathlib import Path
+
+root_dir = Path("fylez")
+file_path = root_dir.glob("**/*")
+
+for file in file_path:
+
+    with open(file, "r") as text:
+        contents = text.read()
+        new_content = contents.replace("amount", "units")
+
+    with open(file, "w") as file_0:
+        file_0.write(new_content)
 
 
