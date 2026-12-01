@@ -16,3 +16,8 @@ modified_file = content[:-1]
 
 with open("file3.csv", "w") as file:
     file.write(modified_file)
+
+
+# Removing the last characters from multiple files
+
+
