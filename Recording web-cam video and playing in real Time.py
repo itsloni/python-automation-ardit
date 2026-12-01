@@ -13,6 +13,8 @@ while success:
         cv2.rectangle(frame, (x, y), (x+w, y+h), (255, 255, 255), 4)
     cv2.imshow("Recording", frame) # This is the line you use to add the live  videos. it shows in realtime each frame after drawing the rectangle.
     key = cv2.waitKey(1) # THod line is important cause it is what tells yputr system wait a millisecond so you system doesnt glitch as it give s teh video in real time.
+    if key == ord('q'): #c This line actually allows you to just cancel or end the live once yu press "q"
+        break
     output.write(frame)
     success, frame = video.read()
 
