@@ -9,4 +9,10 @@ file.write("LFG!!!")
 file.close()
 
 # removing last character from a file:
+with open("file3.csv", "r") as file:
+    content = file.read()
 
+modified_file = content[:-1]
+
+with open("file3.csv", "w") as file:
+    file.write(modified_file)
