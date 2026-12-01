@@ -20,3 +20,6 @@ while success:
 
 
 output.release()
+video.release() #  You add this line whe using the "imshow()" method in cv2 . It unlocks your physical webcam so other apps can use it.So when doing
+# live webcam this line is important to release the webcam and make it free for your system to use it when you are done else oit will be on in background.
+cv2.destroyAllWindows() # You add this line whe using the "imshow()" method in cv2 also why?  forces the pop-up preview window to close instead of freezing or crashing.
