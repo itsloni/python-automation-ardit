@@ -72,17 +72,25 @@ for file in file_path:
 
 
 # Merging Text files without the header
-merged = ""
-for index, file in enumerate(file_path):
-    with open(file, "r") as text:
-        contents = text.readlines() # Note the readline is used to get the content on a line by line basis.
-        if index == 0:
-            content = "".join(contents)
-            merged += content + "\n"
-        else:
-            content = "".join(contents[1:])
-            merged += content + "\n"
+# merged = ""
+# for index, file in enumerate(file_path):
+#     with open(file, "r") as text:
+#         contents = text.readlines() # Note the readline is used to get the content on a line by line basis.
+#         if index == 0:
+#             content = "".join(contents)
+#             merged += content + "\n"
+#         else:
+#             content = "".join(contents[1:])
+#             merged += content + "\n"
+#
+#     with open("without_merge", "w") as file_0:
+#         file_0.write(merged)
 
-    with open("without_merge", "w") as file_0:
-        file_0.write(merged)
+# # REPLACING LINES FROM TEXT
+with open("without_merge", "r") as file:
+    contents = file.readlines()
 
+contents[0] = "ID, AMOUNT,COST\n"
+
+with open("without_merge", "w") as file:
+    file.writelines(contents)
