@@ -26,10 +26,14 @@ print(f"{cur.fetchall()}\n\n\n")
 #SIMILARLY YOU can apply a condition to get lets say where asn is 144. trying to get a specific value:
 cur.execute("SELECT * FROM 'ips' WHERE asn == 144") # here you see that the value extracted was only the part that had asn == 144 whichis :
 # This : [('103.199.187.176', 'sentinel.lao.sa', 144)]
-print(cur.fetchall()) # NOTE is you put a value for asn that does not exist in the database you get an empty list [].
+print(f"{cur.fetchall()}\n\n\n") # NOTE is you put a value for asn that does not exist in the database you get an empty list [].
 
 # YOU CAN LIMIT THE NUMBER OF ROWS TAHT ARE DISPLAYED OR WANT displayed at a time using teh word 'LIMIT' example below:
 cur.execute("SELECT * FROM 'ips' LIMIT 0,4") # only four tuples were printed in the list compared to the original number of 8
 print(f"{cur.fetchall()}\n\n\n")
 
-
+#ANOTHER THING IS THAT YOU can have multiple condition just as shown below:
+cur.execute("SELECT * FROM 'ips' WHERE asn < 300 AND domain LIKE '%sa'") # so here we say give us the data where asn number is < 300 AND "domain LIKE '%sa'"  this mean for teh domain column give the teh things in that column that end in sa
+# That is what that percent symbol means everything before sa in the word. the domain LIKE means all the things inside domain. so the outcome was:
+# this : [('100.331.443.101', 'kaloca.co.sa', 125), ('103.199.187.176', 'sentinel.lao.sa', 144)] ---> You see all asn number less than 300 AND have their domain name ending in 'sa'
+print(cur.fetchall())
