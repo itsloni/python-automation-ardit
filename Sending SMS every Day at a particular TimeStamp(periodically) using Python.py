@@ -11,7 +11,7 @@ client = Client( auth_sid, api_key_token)
 
 while True:
     date = datetime.now()
-    if date.hour == 18 and date.minute == 8:
+    if date.hour == 18 and date.minute == 14:
         message = client.messages.create(
             to=os.getenv("My_Phone_Num"),
             from_=os.getenv("Twilio_From_phone_num"),
@@ -19,5 +19,5 @@ while True:
         )
 
         print(message.body)
-        time.sleep(60)
+    time.sleep(60)
 
