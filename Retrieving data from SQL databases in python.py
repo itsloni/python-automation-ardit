@@ -34,6 +34,15 @@ print(f"{cur.fetchall()}\n\n\n")
 
 #ANOTHER THING IS THAT YOU can have multiple condition just as shown below:
 cur.execute("SELECT * FROM 'ips' WHERE asn < 300 AND domain LIKE '%sa'") # so here we say give us the data where asn number is < 300 AND "domain LIKE '%sa'"  this mean for teh domain column give the teh things in that column that end in sa
-# That is what that percent symbol means everything before sa in the word. the domain LIKE means all the things inside domain. so the outcome was:
+# That is what that percent symbol means everyCHARCTER before the 'sa' in the word. the domain LIKE means all the things inside domain. so the outcome was:
 # this : [('100.331.443.101', 'kaloca.co.sa', 125), ('103.199.187.176', 'sentinel.lao.sa', 144)] ---> You see all asn number less than 300 AND have their domain name ending in 'sa'
-print(cur.fetchall())
+print(f"{cur.fetchall()}\n\n\n")
+
+#NOTE: once you call the cur.fetchall() for a particular QUERY once in your code, and you go down a few lines and try to call cur.fetchall() for that same QUERY again. THE FIRST ONE WILL WORK BUT
+# THE SECOND ONE WILL RETURN AN EMPTY LIST. That's how it is. the query only gets called once and after which it is exhausted. However, for that first calling you can iterate over it using a for loop..
+# so for example the last fetchall was for the line 36 QUERY so if i try and do:
+# print(cur.fetchall()) # The output becomes [] just and empty list cause the cur.fetchall() had already been called for that query.
+# But to actually re-use it event after printing i must first STORE THE FIRST cur.fetchall() in lin 36 in a variable  then print that variable and ONLY THEN CAN i can do or use a for loop like below:
+#for row in fetch_variable: # assuming i stored the fetch in line 36 in a variable called 'fetch_variable'
+    #print(row) # it will still print the tuples in the cur.fetchall() list of that particular QUERY in line 36 fetchall that has already been called remember it was stored in the variable 'fetch_variable' that is why.
+
