@@ -1,0 +1,1 @@
+# This involves processing music, audio files and mixing diff music tracks. also work on speech recognition part of audio.
