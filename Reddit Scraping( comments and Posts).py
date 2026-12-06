@@ -5,7 +5,7 @@
 # we have to use a third party free  to search for a reddit API and then use that Api with requests library to extract the info we want / call the reddit platform
 
 import requests
-
+import json
 url = ""
 querstrings = {
     "subreddit" : "teslamotors",
@@ -17,4 +17,6 @@ headers = {
     "X-RapidAPI-Host" : ""
 }
 
-
+response = requests.get(url, headers=headers, params=querstrings)
+print(response.json()) # This converts an API response into a python dictionary
+json.dumps(response.json(), indent=4) # This converts the python dictionary into a json string
