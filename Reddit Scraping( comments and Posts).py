@@ -11,3 +11,10 @@ querstrings = {
     "subreddit" : "teslamotors",
     "sort" : "hot"
 }
+
+headers = {
+    "X-RapidAPI-Key" : "",
+    "X-RapidAPI-Host" : ""
+}
+
+
