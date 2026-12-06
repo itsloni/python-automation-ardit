@@ -6,17 +6,35 @@
 
 import requests
 import json
-url = ""
+url = "https://reddit3.p.rapidapi.com/v1/reddit/search"
 querstrings = {
+    "search" : "Optimus",
     "subreddit" : "teslamotors",
     "sort" : "hot"
 }
 
 headers = {
-    "X-RapidAPI-Key" : "",
-    "X-RapidAPI-Host" : ""
+    "X-RapidAPI-Key" : "d4b9dc131emsh68d3eb40b62600bp12d44ajsn9dfac60b4ffa",
+    "X-RapidAPI-Host" : "reddit3.p.rapidapi.com"
 }
 
 response = requests.get(url, headers=headers, params=querstrings)
-print(response.json()) # This converts an API response into a python dictionary
-json.dumps(response.json(), indent=4) # This converts the python dictionary into a json string
+data= response.json() # This converts an API response into a python dictionary
+clean_data = json.dumps(response.json(), indent=4) # This converts the python dictionary into a json string
+
+
+post_url = "https://reddit3.p.rapidapi.com/v1/reddit/post"
+
+for body in data["body"]:
+    title = body["title"]
+    link = body["url"]
+
+    single_post = requests.get(post_url, headers=headers, params={"url" : link}).json()
+
+    for comment in single_post["body"]["post_comments"]:
+        author = comment["author"]
+        content = comment["content"]
+
+        print(f"{author} : {content}")
+
+    break
