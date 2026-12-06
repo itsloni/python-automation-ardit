@@ -6,3 +6,8 @@
 
 import requests
 
+url = ""
+querstrings = {
+    "subreddit" : "teslamotors",
+    "sort" : "hot"
+}
