@@ -25,7 +25,7 @@ headers = {
 response = requests.get(url, headers=headers, params=querstrings)
 data= response.json() # This converts an API response into a python dictionary
 clean_data = json.dumps(response.json(), indent=4) # This converts the python dictionary into a json string
-
+print(f"{clean_data}\n\n\n")
 
 post_url = "https://reddit3.p.rapidapi.com/v1/reddit/post"
 
