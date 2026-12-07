@@ -15,6 +15,25 @@ def get_frame(): # This is a generator function because at the bottom we use yie
     # the image cause the image is in byte then we add the frame which is a byte and then a break line.
 
 
+app = Flask(__name__)
+
+
+@app.route('/')
+def home():
+    return render_template("index.html")
+
+
+@app.route("/video_feed_url")
+def video_feed():
+    return Response(get_frame(), mimetype='multipart/x-mixed-replace; boundary=frame')
+
+
+# if __name__ == '__main__':
+#     app.run(debug=True, use_reloader=False) # This particular line involves accessing the live webcam on your computer within your sepcific network
+
+# To have oen where you can now access the live webcam on another device within the same specific network you have to replace line 2 and 2  with teh line below:
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5001)
 
 
 
