@@ -32,7 +32,7 @@ def video_feed():
 # if __name__ == '__main__':
 #     app.run(debug=True, use_reloader=False) # This particular line involves accessing the live webcam on your computer within your sepcific network
 
-# To have oen where you can now access the live webcam on another device within the same specific network you have to replace line 2 and 2  with teh line below:
+# To have oen where you can now access the live webcam on another device within the same specific network you have to replace line 25 and 26  with teh line below:
 if __name__ == "__main__":
     app.run(debug=True, use_reloader=False, host="0.0.0.0", port=5001)
 
