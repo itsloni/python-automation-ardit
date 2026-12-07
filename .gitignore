@@ -3,3 +3,8 @@ secrets.json
 images/
 Resized-Images/
 my_sec_vid.avi
+__pycache__/
+.venv/
+.idea/
+*.log
+
