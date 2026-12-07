@@ -4,6 +4,13 @@
 # Normally we would have used praw but recently reddit changed their api access and stopped post requests so
 # we have to use a third party free  to search for a reddit API and then use that Api with requests library to extract the info we want / call the reddit platform
 
+#ANOTHER IMPORTANT REDDIT UPDATE!!!!!!!!!!!!! as of Dec 2026
+# Reddit is a social media platform made up of forums called subreddits, each focused on a specific topic.
+# Because Reddit closed self-service API keys for external Python scripts (PRAW) and moved bots onto
+# their own hosted Devvit platform, external Python scripts can no longer log in to create posts.
+# Instead, we use a third-party read-only API (via RapidAPI) with Python's requests library to fetch public posts and comments.
+
+
 import requests
 import json
 import os
