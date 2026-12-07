@@ -2,7 +2,7 @@
 # video being captured form the computer webcam.
 # So Basically we'll access the webapp from teh same network.
 import cv2
-
+from flask import Flask, render_templates, Resources
 video = cv2.VideoCapture(0)
 
 def get_frame(): # This is a generator function because at the bottom we use yield NOT return
