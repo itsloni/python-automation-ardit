@@ -6,15 +6,19 @@
 
 import requests
 import json
+import os
+from dotenv import load_dotenv
+load_dotenv()
 url = "https://reddit3.p.rapidapi.com/v1/reddit/search"
 querstrings = {
     "search" : "Optimus",
     "subreddit" : "teslamotors",
-    "sort" : "hot"
+    "sortType" : "relevance",
+    "timeFilter" : "day"
 }
 
 headers = {
-    "X-RapidAPI-Key" : "d4b9dc131emsh68d3eb40b62600bp12d44ajsn9dfac60b4ffa",
+    "X-RapidAPI-Key" : os.getenv("X-RapidAPI-Key"),
     "X-RapidAPI-Host" : "reddit3.p.rapidapi.com"
 }
 
