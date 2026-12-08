@@ -32,4 +32,7 @@ pyautogui.click(134, 890, button="right") # So this will move mouse to the locat
 pyautogui.click(234,980) # so for mac-ios systems  we have to first move and click using this line
 pyautogui.dragTo(234, 980, button="right")# Then we have to repeat the coordinates again and now with the right click button set to "right"
 
+# There is also a pyautogui method called .locateOnScreen() whit take in an image argument and is used to locate and image on the screen and then click the center of teh thing its locationg.
+# Here is an example:
+pyautogui.locateOnScreen('button.png') # suppose the "button.png" is an image of snapchat, it then looks for that image of the screen and then clicks it.
 
