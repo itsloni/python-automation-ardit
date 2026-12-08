@@ -5,6 +5,7 @@
 
 #we first get the position of teh mouse on the screen
 import pyautogui
+from google.protobuf import duration
 
 position = pyautogui.position() # This gives us the pixel position of the mouse on the screen
 # print(position) # It gives Point(x=334, y=777) so it gives the pixel position of the mouse on the screen.
@@ -55,6 +56,18 @@ pyautogui.move(100, 890) # that means the coordinate inside the .move() method m
 #      If you know how many pixels over/down it sits from your last click, use .move().
 
 
+#SO NOW USING THE .drag() method the original way.
+# So lets say we want to draw on a screen in jspaint.com we have to first know the position of our cursor
+# Now you ensure your cursor is in the jspaint page and then run below:
+position1 = pyautogui.position()
+print(position1) # This lets us know the exact position the mouse is on the website. eg x=300, y=899
+
+pyautogui.moveTo(300, 899, duration=1) # This is to see the mouse move
+pyautogui.click() # To click that position
+pyautogui.drag(140, 0, duration=1, button="left") # Note that .drag() here is relative to that position of the mouse cause you are dragging from the last position the mouse moved.
+pyautogui.drag(0, -140, duration=1, button="left") # This is another line that will just continue drawing what u want as it moves /changes position.
+pyautogui.drag(-140, 0, duration=1, button="left")
+pyautogui.drag(0,140, duration=1, button="left") # so as you see this literally draws a square because of the alternating positions. and note it is drawing cause the cursor was ion jspaint.come drawing board.
 
 
 
