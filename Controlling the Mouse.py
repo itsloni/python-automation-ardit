@@ -29,10 +29,34 @@ pyautogui.click(139,280) # so here we don't have to move the mouse  to a positio
 pyautogui.click(134, 890, button="right") # So this will move mouse to the location and then right click that location. NOTE: THIS IS THE WAY U RIGHT-CLICK ON WINDOWS
 
 #BUT IF YOU WANT TO RIGHT-CLICK ON MAC-IOS YOU WILL HAVE TO USE TEH .dragTo()method
-pyautogui.click(234,980) # so for mac-ios systems  we have to first move and click using this line
+pyautogui.click(234,980) #so for mac-ios systems  we have to first move and click using this line
 pyautogui.dragTo(234, 980, button="right")# Then we have to repeat the coordinates again and now with the right click button set to "right"
 
 # There is also a pyautogui method called .locateOnScreen() whit take in an image argument and is used to locate and image on the screen and then click the center of teh thing its locationg.
 # Here is an example:
 pyautogui.locateOnScreen('button.png') # suppose the "button.png" is an image of snapchat, it then looks for that image of the screen and then clicks it.
+
+# So READ this well: You know lets say you have clicked on an app and then ypu want to be able to move the mouse to like other places in the application to click stuff you use moveto the move as shon belo:
+pyautogui.moveTo(234,897, duration=1) # This is to move the mouse to the app for example
+pyautogui.click(clicks=2)# so lets say this has now opened teh app and there are various sections in the app like settings , file, help, etc and you want to click on file , where you already know the position aspoer teh coordinates, so you simoly do
+pyautogui.move(100, 890) # that means the coordinate inside the .move() method moves those coordinates relative to the coordinate of where you first clicked the app.
+
+# SO THIS IS THE SUMMATION OF WHAT I MEAN:
+# .moveTo() vs. .move() Quick Check
+#
+# - pyautogui.moveTo(234, 897) (Absolute):
+#   Moves the cursor straight to pixel (234, 897) on your screen, no matter where the mouse started.
+#
+# - pyautogui.move(100, 890) (Relative):
+#   Shifts the cursor +100 pixels right and +890 pixels down from wherever the mouse currently sits:
+#   (234 + 100, 897 + 890) = (334, 1787).
+#
+# Tip: If you know the exact screen pixel of the "File" menu, use .moveTo().
+#      If you know how many pixels over/down it sits from your last click, use .move().
+
+
+
+
+
+
 
