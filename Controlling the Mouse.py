@@ -26,6 +26,10 @@ pyautogui.doubleClick()
 pyautogui.click(139,280) # so here we don't have to move the mouse  to a position and click we just directly do that combined.
 
 # Now to right-click you simple do teh below: Note: by default the .click() method clicks the left button normally
-pyautogui.click(134, 890, button="right") # So this will move mouse to the location and then right click that location.
+pyautogui.click(134, 890, button="right") # So this will move mouse to the location and then right click that location. NOTE: THIS IS THE WAY U RIGHT-CLICK ON WINDOWS
+
+#BUT IF YOU WANT TO RIGHT-CLICK ON MAC-IOS YOU WILL HAVE TO USE TEH .dragTo()method
+pyautogui.click(234,980) # so for mac-ios systems  we have to first move and click using this line
+pyautogui.dragTo(234, 980, button="right")# Then we have to repeat the coordinates again and now with the right click button set to "right"
 
 
