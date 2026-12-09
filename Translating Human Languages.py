@@ -16,3 +16,15 @@ async def main():
 # Then remember we call the async function with below:
 
 asyncio.run(main()) #  Now that how to Translate
+
+
+# IF YOU DO NOT WANT TO USE GOOGLE TRANS THERE ARE OTHER ONE LIKE DEEP TRANSLATOR AS shown BELOW:
+#NOTE: This deep translator is robust as it wraps Google Translate, DeepL, and other translation engines in one.
+# Also note that: deep-translator acts as a single unified wrapper around multiple translation services so you can switch engines without changing how you write your code.
+from deep_translator import MyMemoryTranslator, GoogleTranslator
+# you can use any one to find the translation
+translation = GoogleTranslator(source="auto", target="en").translate("Oa mai oe?")
+print(translation)
+
+translation = MyMemoryTranslator(source="samoan", target="english").translate("Oa mai oe?")
+print(translation)
