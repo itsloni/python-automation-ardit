@@ -16,4 +16,4 @@ while success:
     success, frame = video.read()
 
 
-output.release()
+output.release() # To save the video as a video file
