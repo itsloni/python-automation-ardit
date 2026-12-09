@@ -1,3 +1,4 @@
+# To run this script ensure to USE WINDOWS NOT VIRTUAL BOX (UBUNTU) BECAUSE WAYLAND BLOCKS PYAUTOGUI and MSS access.
 import pyautogui
 from mss import MSS, tools
 
