@@ -12,7 +12,7 @@ receiver = "rielbumba@gmail.com"
 subject = "Daily Automated Exercise"
 content = """
 This is a Drill. I repeat, this is a Drill. Loni automating an email 
-every day at 1:37 pm ...ahhhh! yay!
+every day at 1:37 pm ...ahh! yay!
 """
 def auto_email(my_password, sender, receiver, subject, content):
     yag = yagmail.SMTP(user=sender, password=my_password)
